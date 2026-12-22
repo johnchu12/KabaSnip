@@ -6,8 +6,6 @@ Windows 截圖與螢幕錄影工具。按 <kbd>Win</kbd> + <kbd>Shift</kbd> + <k
 
 [下載](https://github.com/johnchu12/KabaSnip/releases/latest) ｜ [官方網站](https://kabasnip.com) ｜ [回報問題](https://github.com/johnchu12/KabaSnip/issues/new)
 
-> 第一個版本還在準備，Releases 頁面目前沒有檔案。
-
 ## 功能
 
 - **截圖**：框選範圍、單一視窗或整個螢幕。
@@ -22,26 +20,24 @@ Windows 截圖與螢幕錄影工具。按 <kbd>Win</kbd> + <kbd>Shift</kbd> + <k
 
 - Windows 11（64 位元）
 - 程式介面為繁體中文
-- 錄影需要另外安裝 FFmpeg。在終端機執行：
-
-  ```powershell
-  winget install Gyan.FFmpeg
-  ```
+- 不用另外安裝其他軟體，錄影需要的 FFmpeg 已經包含在安裝檔裡
 
 ## 安裝
 
-1. 到 [Releases](https://github.com/johnchu12/KabaSnip/releases/latest) 下載最新版本和 `SHA256SUMS.txt`。
-2. 照下一節核對檔案。
-3. 執行 KabaSnip。
+1. 到 [Releases](https://github.com/johnchu12/KabaSnip/releases/latest) 下載 `KabaSnip-0.1.0-Setup.exe`。
+2. 點兩下開啟，照畫面按「下一步」和「安裝」。不需要系統管理員權限。
+3. 保留「立即啟動 KabaSnip」的勾選，按「完成」。畫面右側會出現浮動按鈕。
 
-KabaSnip 目前沒有數位簽章，第一次執行時，Windows 可能會顯示「Windows 已保護您的電腦」。確認檔案核對無誤後，選「其他資訊」，再選「仍要執行」。
+KabaSnip 目前沒有數位簽章，開啟安裝檔時，Windows 可能會顯示「Windows 已保護您的電腦」。確認檔案是從這個 GitHub 頁面下載的，再選「其他資訊」，然後選「仍要執行」。
 
-## 核對檔案
+要移除時，到 Windows「設定」→「應用程式」→「已安裝的應用程式」解除安裝。你存好的圖片和影片會留著。
 
-在下載資料夾開啟 PowerShell，把檔名換成你下載的檔案：
+## 核對檔案（選用）
+
+想確認下載的檔案沒有被改過，可以在下載資料夾開啟 PowerShell 執行：
 
 ```powershell
-Get-FileHash .\下載的檔案 -Algorithm SHA256
+Get-FileHash .\KabaSnip-0.1.0-Setup.exe -Algorithm SHA256
 ```
 
 結果要和 `SHA256SUMS.txt` 裡同一個檔名的值相同，大小寫不影響。不同的話請不要執行，並[回報問題](https://github.com/johnchu12/KabaSnip/issues/new)。
@@ -58,4 +54,6 @@ Copyright © 2026 johnchu12。保留所有權利。
 
 你可以免費使用 KabaSnip。未經同意，不得轉售，也不得修改後散布。KabaSnip 依現況提供，不附任何保證。
 
-這裡只提供說明、下載和問題回報，不包含原始碼。
+安裝檔內附的 FFmpeg 是獨立的程式，依 GNU GPL 第 2 版或更新版本授權，不受上面的條款限制。它的原始碼在 Releases 頁面的 `KabaSnip-0.1.0-FFmpeg-source.tar`，一般使用不需要下載。
+
+這裡只提供說明、下載和問題回報，不包含 KabaSnip 的原始碼。
